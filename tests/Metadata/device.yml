@@ -310,6 +310,28 @@ registers:
         offset: 0
       Second:
         offset: 1
+  NegativeOffset:
+    address: 113
+    type: S16
+    access: Write
+    maxValue: -1
+    description: Specifies an offset with a negative maximum and no default value.
+  PulseTrain:
+    address: 114
+    type: U32
+    length: 2
+    access: Write
+    description: Starts a pulse train with a minimum pulse width and no default value.
+    payloadSpec:
+      PulseWidth:
+        offset: 0
+        minValue: 10
+        description: Specifies the pulse width, which has a minimum but no default value.
+      PulsePeriod:
+        offset: 1
+        minValue: 1
+        defaultValue: 1000000
+        description: Specifies the pulse period, which has both a minimum and a default value.
 bitMasks:
   PortDigitalIOS:
     bits:
