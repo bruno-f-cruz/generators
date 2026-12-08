@@ -8,6 +8,7 @@ registers:
     type: U16
     access: Write
     minValue: 1
+    defaultValue: 0
   Configuration:
     address: 33
     type: U8
