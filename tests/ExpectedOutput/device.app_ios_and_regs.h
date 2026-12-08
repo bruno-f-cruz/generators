@@ -160,6 +160,10 @@ typedef struct
     uint8_t REG_RGB2[3];
     uint8_t REG_RESERVED2[2];
     uint8_t REG_GENERIC_DATA[2];
+    int16_t REG_NEGATIVE_OFFSET;
+    uint32_t REG_PULSE_TRAIN[2];
+    uint16_t REG_PORT_DIO_REQUIRED;
+    uint16_t REG_PORT_DIO_ENABLE;
 } AppRegs;
 
 /************************************************************************/
@@ -195,6 +199,10 @@ typedef struct
 #define ADD_REG_RGB2                      110 // U8
 #define ADD_REG_RESERVED2                 111 // U8
 #define ADD_REG_GENERIC_DATA              112 // U8
+#define ADD_REG_NEGATIVE_OFFSET           113 // I16    Specifies an offset with a negative maximum and no default value.
+#define ADD_REG_PULSE_TRAIN               114 // U32    Starts a pulse train with a minimum pulse width and no default value.
+#define ADD_REG_PORT_DIO_REQUIRED         115 // U16    Specifies a mask with a minimum and no default value.
+#define ADD_REG_PORT_DIO_ENABLE           116 // U16    Specifies a mask with both a minimum and a default value.
 
 /************************************************************************/
 /* Tests registers' memory limits                                       */
@@ -204,8 +212,8 @@ typedef struct
 /************************************************************************/
 /* Memory limits */
 #define APP_REGS_ADD_MIN                    0x20
-#define APP_REGS_ADD_MAX                    0x70
-#define APP_NBYTES_OF_REG_BANK              159
+#define APP_REGS_ADD_MAX                    0x74
+#define APP_NBYTES_OF_REG_BANK              173
 
 /************************************************************************/
 /* Registers' bits                                                      */

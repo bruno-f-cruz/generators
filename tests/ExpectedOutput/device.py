@@ -20,6 +20,7 @@ from harp.protocol import (
     IdentityConverter,
     PayloadType,
     RegisterBase,
+    RegisterS16,
     RegisterS32,
     RegisterU16Array,
     RegisterU8,
@@ -64,6 +65,9 @@ __all__ = [
     "WideStatusPayload",
     "ThresholdPayload",
     "Payload",
+    "PulseTrainPayload",
+    "PortDIORequiredPayload",
+    "PortDIOEnablePayload",
     "DigitalInputs",
     "AnalogData",
     "ComplexConfiguration",
@@ -89,6 +93,10 @@ __all__ = [
     "WideStatus",
     "Threshold",
     "GenericData",
+    "NegativeOffset",
+    "PulseTrain",
+    "PortDIORequired",
+    "PortDIOEnable",
     "REGISTER_MAP",
 ]
 
@@ -325,6 +333,30 @@ class Payload(StructPayload[np.uint8], length=2):
     second: np.uint8 = Field(IdentityConverter(np.uint8), offset=1)
 
 
+class PulseTrainPayload(StructPayload[np.uint32], length=2):
+    """Represents the PulseTrain payload."""
+
+    pulse_width: np.uint32 = Field(IdentityConverter(np.uint32))
+    """Specifies the pulse width, which has a minimum but no default value."""
+
+    pulse_period: np.uint32 = Field(
+        IdentityConverter(np.uint32), offset=1, default=np.uint32(1000000)
+    )
+    """Specifies the pulse period, which has both a minimum and a default value."""
+
+
+class PortDIORequiredPayload(AnonymousPayload[np.uint16]):
+    """Represents the PortDIORequired payload."""
+
+    __value__: PortDigitalIOS = BitMask(enum=PortDigitalIOS)
+
+
+class PortDIOEnablePayload(AnonymousPayload[np.uint16]):
+    """Represents the PortDIOEnable payload."""
+
+    __value__: PortDigitalIOS = BitMask(enum=PortDigitalIOS, default=PortDigitalIOS(255))
+
+
 class DigitalInputs(RegisterU8):
     address: ClassVar[int] = 32
 
@@ -505,6 +537,36 @@ class GenericData(RegisterBase[Payload]):
     payload_class = Payload
 
 
+class NegativeOffset(RegisterS16):
+    """Specifies an offset with a negative maximum and no default value."""
+
+    address: ClassVar[int] = 113
+
+
+class PulseTrain(RegisterBase[PulseTrainPayload]):
+    """Starts a pulse train with a minimum pulse width and no default value."""
+
+    address: ClassVar[int] = 114
+    payload_type: ClassVar[PayloadType] = PayloadType.U32
+    payload_class = PulseTrainPayload
+
+
+class PortDIORequired(RegisterBase[PortDigitalIOS]):
+    """Specifies a mask with a minimum and no default value."""
+
+    address: ClassVar[int] = 115
+    payload_type: ClassVar[PayloadType] = PayloadType.U16
+    payload_class = PortDIORequiredPayload
+
+
+class PortDIOEnable(RegisterBase[PortDigitalIOS]):
+    """Specifies a mask with both a minimum and a default value."""
+
+    address: ClassVar[int] = 116
+    payload_type: ClassVar[PayloadType] = PayloadType.U16
+    payload_class = PortDIOEnablePayload
+
+
 REGISTER_MAP: dict[int, type[RegisterBase[Any]]] = {
     **_CORE_REGISTER_MAP,
     32: DigitalInputs,
@@ -536,4 +598,8 @@ REGISTER_MAP: dict[int, type[RegisterBase[Any]]] = {
     110: _Rgb2,
     111: _Reserved2,
     112: GenericData,
+    113: NegativeOffset,
+    114: PulseTrain,
+    115: PortDIORequired,
+    116: PortDIOEnable,
 }

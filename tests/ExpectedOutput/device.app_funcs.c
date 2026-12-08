@@ -37,7 +37,11 @@ void (*app_func_rd_pointer[])(void) = {
     &app_read_REG_RESERVED1,
     &app_read_REG_RGB2,
     &app_read_REG_RESERVED2,
-    &app_read_REG_GENERIC_DATA
+    &app_read_REG_GENERIC_DATA,
+    &app_read_REG_NEGATIVE_OFFSET,
+    &app_read_REG_PULSE_TRAIN,
+    &app_read_REG_PORT_DIO_REQUIRED,
+    &app_read_REG_PORT_DIO_ENABLE
 };
 
 bool (*app_func_wr_pointer[])(void*) = {
@@ -69,7 +73,11 @@ bool (*app_func_wr_pointer[])(void*) = {
     &app_write_REG_RESERVED1,
     &app_write_REG_RGB2,
     &app_write_REG_RESERVED2,
-    &app_write_REG_GENERIC_DATA
+    &app_write_REG_GENERIC_DATA,
+    &app_write_REG_NEGATIVE_OFFSET,
+    &app_write_REG_PULSE_TRAIN,
+    &app_write_REG_PORT_DIO_REQUIRED,
+    &app_write_REG_PORT_DIO_ENABLE
 };
 
 /************************************************************************/
@@ -523,5 +531,74 @@ bool app_write_REG_GENERIC_DATA(void *a)
     uint8_t *reg = ((uint8_t*)a);
 
     app_regs.REG_GENERIC_DATA[0] = reg[0];
+    return true;
+}
+
+/************************************************************************/
+/* REG_NEGATIVE_OFFSET                                                  */
+/************************************************************************/
+void app_read_REG_NEGATIVE_OFFSET(void)
+{
+    //app_regs.REG_NEGATIVE_OFFSET = 0;
+
+}
+
+bool app_write_REG_NEGATIVE_OFFSET(void *a)
+{
+    int16_t reg = *((int16_t*)a);
+
+    app_regs.REG_NEGATIVE_OFFSET = reg;
+    return true;
+}
+
+/************************************************************************/
+/* REG_PULSE_TRAIN                                                      */
+/************************************************************************/
+// This register is an array with 2 positions
+void app_read_REG_PULSE_TRAIN(void)
+{
+    //app_regs.REG_PULSE_TRAIN[0] = 0;
+
+}
+
+bool app_write_REG_PULSE_TRAIN(void *a)
+{
+    uint32_t *reg = ((uint32_t*)a);
+
+    app_regs.REG_PULSE_TRAIN[0] = reg[0];
+    return true;
+}
+
+/************************************************************************/
+/* REG_PORT_DIO_REQUIRED                                                */
+/************************************************************************/
+void app_read_REG_PORT_DIO_REQUIRED(void)
+{
+    //app_regs.REG_PORT_DIO_REQUIRED = 0;
+
+}
+
+bool app_write_REG_PORT_DIO_REQUIRED(void *a)
+{
+    uint16_t reg = *((uint16_t*)a);
+
+    app_regs.REG_PORT_DIO_REQUIRED = reg;
+    return true;
+}
+
+/************************************************************************/
+/* REG_PORT_DIO_ENABLE                                                  */
+/************************************************************************/
+void app_read_REG_PORT_DIO_ENABLE(void)
+{
+    //app_regs.REG_PORT_DIO_ENABLE = 0;
+
+}
+
+bool app_write_REG_PORT_DIO_ENABLE(void *a)
+{
+    uint16_t reg = *((uint16_t*)a);
+
+    app_regs.REG_PORT_DIO_ENABLE = reg;
     return true;
 }

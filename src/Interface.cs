@@ -175,11 +175,13 @@ public class DeviceMetadata
 
     static void ValidateValue(List<string> errors, string name, ValueInfo info, PayloadType payloadType)
     {
-        var value = info.DefaultValue.GetValueOrDefault();
-        if (value < info.MinValue)
-            errors.Add($"({name}) Default value {value} is below the minimum value {info.MinValue}.");
-        else if (value > info.MaxValue)
-            errors.Add($"({name}) Default value {value} is above the maximum value {info.MaxValue}.");
+        if (info.DefaultValue is double value)
+        {
+            if (value < info.MinValue)
+                errors.Add($"({name}) Default value {value} is below the minimum value {info.MinValue}.");
+            else if (value > info.MaxValue)
+                errors.Add($"({name}) Default value {value} is above the maximum value {info.MaxValue}.");
+        }
 
         if (info.InterfaceType == "string" && payloadType != PayloadType.U8)
             errors.Add($"({name}) Interface type string requires payload type U8.");

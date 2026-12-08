@@ -52,6 +52,14 @@
     name: Threshold
   - uid: Harp.Generators.Tests.GenericData
     name: GenericData
+  - uid: Harp.Generators.Tests.NegativeOffset
+    name: NegativeOffset
+  - uid: Harp.Generators.Tests.PulseTrain
+    name: PulseTrain
+  - uid: Harp.Generators.Tests.PortDIORequired
+    name: PortDIORequired
+  - uid: Harp.Generators.Tests.PortDIOEnable
+    name: PortDIOEnable
 - name: Payloads
   items:
   - uid: Harp.Generators.Tests.AnalogDataPayload
@@ -74,6 +82,8 @@
     name: StartPulseTrainPayload
   - uid: Harp.Generators.Tests.Payload
     name: Payload
+  - uid: Harp.Generators.Tests.PulseTrainPayload
+    name: PulseTrainPayload
 - name: Masks
   items:
   - uid: Harp.Generators.Tests.PortDigitalIOS
@@ -641,6 +651,100 @@ items:
         name: Payload
         uid: Harp.Generators.Tests.Payload
       logFile: Tests_112.bin
+--- # Harp.Generators.Tests.NegativeOffset.yml
+### YamlMime:UniversalReference
+items:
+- uid: Harp.Generators.Tests.NegativeOffset
+  id: NegativeOffset
+  name: NegativeOffset
+  name.python: NegativeOffset
+  fullName: Harp.Generators.Tests.NegativeOffset
+  type: class
+  langs:
+  - csharp
+  - python
+  summary: Specifies an offset with a negative maximum and no default value.
+  harp:
+    register:
+      address: 113
+      payloadType: S16
+      access:
+      - Write
+      maxValue: -1
+      logFile: Tests_113.bin
+--- # Harp.Generators.Tests.PulseTrain.yml
+### YamlMime:UniversalReference
+items:
+- uid: Harp.Generators.Tests.PulseTrain
+  id: PulseTrain
+  name: PulseTrain
+  name.python: PulseTrain
+  fullName: Harp.Generators.Tests.PulseTrain
+  type: class
+  langs:
+  - csharp
+  - python
+  summary: Starts a pulse train with a minimum pulse width and no default value.
+  harp:
+    register:
+      address: 114
+      payloadType: U32
+      length: 2
+      access:
+      - Write
+      interfaceType:
+        name: PulseTrainPayload
+        uid: Harp.Generators.Tests.PulseTrainPayload
+      logFile: Tests_114.bin
+--- # Harp.Generators.Tests.PortDIORequired.yml
+### YamlMime:UniversalReference
+items:
+- uid: Harp.Generators.Tests.PortDIORequired
+  id: PortDIORequired
+  name: PortDIORequired
+  name.python: PortDIORequired
+  fullName: Harp.Generators.Tests.PortDIORequired
+  type: class
+  langs:
+  - csharp
+  - python
+  summary: Specifies a mask with a minimum and no default value.
+  harp:
+    register:
+      address: 115
+      payloadType: U16
+      access:
+      - Write
+      minValue: 1
+      interfaceType:
+        name: PortDigitalIOS
+        uid: Harp.Generators.Tests.PortDigitalIOS
+      logFile: Tests_115.bin
+--- # Harp.Generators.Tests.PortDIOEnable.yml
+### YamlMime:UniversalReference
+items:
+- uid: Harp.Generators.Tests.PortDIOEnable
+  id: PortDIOEnable
+  name: PortDIOEnable
+  name.python: PortDIOEnable
+  fullName: Harp.Generators.Tests.PortDIOEnable
+  type: class
+  langs:
+  - csharp
+  - python
+  summary: Specifies a mask with both a minimum and a default value.
+  harp:
+    register:
+      address: 116
+      payloadType: U16
+      access:
+      - Write
+      defaultValue: 255
+      minValue: 1
+      interfaceType:
+        name: PortDigitalIOS
+        uid: Harp.Generators.Tests.PortDigitalIOS
+      logFile: Tests_116.bin
 --- # Harp.Generators.Tests.AnalogDataPayload.yml
 ### YamlMime:UniversalReference
 items:
@@ -1438,6 +1542,58 @@ items:
   harp:
     member:
       offset: 1
+--- # Harp.Generators.Tests.PulseTrainPayload.yml
+### YamlMime:UniversalReference
+items:
+- uid: Harp.Generators.Tests.PulseTrainPayload
+  id: PulseTrainPayload
+  name: PulseTrainPayload
+  name.python: PulseTrainPayload
+  fullName: Harp.Generators.Tests.PulseTrainPayload
+  type: struct
+  langs:
+  - csharp
+  - python
+  summary: Represents the PulseTrain payload.
+  harp:
+    payload:
+      registers:
+      - name: PulseTrain
+        uid: Harp.Generators.Tests.PulseTrain
+  children:
+  - Harp.Generators.Tests.PulseTrainPayload.PulseWidth
+  - Harp.Generators.Tests.PulseTrainPayload.PulsePeriod
+- uid: Harp.Generators.Tests.PulseTrainPayload.PulseWidth
+  id: PulseWidth
+  name: PulseWidth
+  name.python: pulse_width
+  fullName: Harp.Generators.Tests.PulseTrainPayload.PulseWidth
+  parent: Harp.Generators.Tests.PulseTrainPayload
+  type: field
+  langs:
+  - csharp
+  - python
+  summary: Specifies the pulse width, which has a minimum but no default value.
+  harp:
+    member:
+      offset: 0
+      minValue: 10
+- uid: Harp.Generators.Tests.PulseTrainPayload.PulsePeriod
+  id: PulsePeriod
+  name: PulsePeriod
+  name.python: pulse_period
+  fullName: Harp.Generators.Tests.PulseTrainPayload.PulsePeriod
+  parent: Harp.Generators.Tests.PulseTrainPayload
+  type: field
+  langs:
+  - csharp
+  - python
+  summary: Specifies the pulse period, which has both a minimum and a default value.
+  harp:
+    member:
+      offset: 1
+      defaultValue: 1000000
+      minValue: 1
 --- # Harp.Generators.Tests.PortDigitalIOS.yml
 ### YamlMime:UniversalReference
 items:

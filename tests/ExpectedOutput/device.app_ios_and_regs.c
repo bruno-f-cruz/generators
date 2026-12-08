@@ -92,7 +92,11 @@ uint8_t app_regs_type[] = {
     TYPE_U8,
     TYPE_U8,
     TYPE_U8,
-    TYPE_U8
+    TYPE_U8,
+    TYPE_I16,
+    TYPE_U32,
+    TYPE_U16,
+    TYPE_U16
 };
 
 uint16_t app_regs_n_elements[] = {
@@ -124,7 +128,11 @@ uint16_t app_regs_n_elements[] = {
     1,
     3,
     2,
-    2
+    2,
+    1,
+    2,
+    1,
+    1
 };
 
 uint8_t *app_regs_pointer[] = {
@@ -156,5 +164,9 @@ uint8_t *app_regs_pointer[] = {
     (uint8_t*)(&app_regs.REG_RESERVED1),
     (uint8_t*)(&app_regs.REG_RGB2),
     (uint8_t*)(&app_regs.REG_RESERVED2),
-    (uint8_t*)(&app_regs.REG_GENERIC_DATA)
+    (uint8_t*)(&app_regs.REG_GENERIC_DATA),
+    (uint8_t*)(&app_regs.REG_NEGATIVE_OFFSET),
+    (uint8_t*)(&app_regs.REG_PULSE_TRAIN),
+    (uint8_t*)(&app_regs.REG_PORT_DIO_REQUIRED),
+    (uint8_t*)(&app_regs.REG_PORT_DIO_ENABLE)
 };

@@ -332,6 +332,21 @@ registers:
         minValue: 1
         defaultValue: 1000000
         description: Specifies the pulse period, which has both a minimum and a default value.
+  PortDIORequired:
+    address: 115
+    type: U16
+    access: Write
+    maskType: PortDigitalIOS
+    minValue: 1
+    description: Specifies a mask with a minimum and no default value.
+  PortDIOEnable:
+    address: 116
+    type: U16
+    access: Write
+    maskType: PortDigitalIOS
+    minValue: 1
+    defaultValue: 255
+    description: Specifies a mask with both a minimum and a default value.
 bitMasks:
   PortDigitalIOS:
     bits:

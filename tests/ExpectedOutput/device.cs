@@ -73,7 +73,11 @@ namespace Harp.Generators.Tests
             { 109, typeof(Reserved1) },
             { 110, typeof(Rgb2) },
             { 111, typeof(Reserved2) },
-            { 112, typeof(GenericData) }
+            { 112, typeof(GenericData) },
+            { 113, typeof(NegativeOffset) },
+            { 114, typeof(PulseTrain) },
+            { 115, typeof(PortDIORequired) },
+            { 116, typeof(PortDIOEnable) }
         };
 
         /// <summary>
@@ -351,6 +355,10 @@ namespace Harp.Generators.Tests
     /// <seealso cref="WideStatus"/>
     /// <seealso cref="Threshold"/>
     /// <seealso cref="GenericData"/>
+    /// <seealso cref="NegativeOffset"/>
+    /// <seealso cref="PulseTrain"/>
+    /// <seealso cref="PortDIORequired"/>
+    /// <seealso cref="PortDIOEnable"/>
     [XmlInclude(typeof(DigitalInputs))]
     [XmlInclude(typeof(AnalogData))]
     [XmlInclude(typeof(ComplexConfiguration))]
@@ -376,6 +384,10 @@ namespace Harp.Generators.Tests
     [XmlInclude(typeof(WideStatus))]
     [XmlInclude(typeof(Threshold))]
     [XmlInclude(typeof(GenericData))]
+    [XmlInclude(typeof(NegativeOffset))]
+    [XmlInclude(typeof(PulseTrain))]
+    [XmlInclude(typeof(PortDIORequired))]
+    [XmlInclude(typeof(PortDIOEnable))]
     [Description("Filters register-specific messages reported by the Tests device.")]
     public class FilterRegister : FilterRegisterBuilder, INamedElement, ICustomTypeDescriptor
     {
@@ -422,6 +434,10 @@ namespace Harp.Generators.Tests
     /// <seealso cref="WideStatus"/>
     /// <seealso cref="Threshold"/>
     /// <seealso cref="GenericData"/>
+    /// <seealso cref="NegativeOffset"/>
+    /// <seealso cref="PulseTrain"/>
+    /// <seealso cref="PortDIORequired"/>
+    /// <seealso cref="PortDIOEnable"/>
     [XmlInclude(typeof(DigitalInputs))]
     [XmlInclude(typeof(AnalogData))]
     [XmlInclude(typeof(ComplexConfiguration))]
@@ -447,6 +463,10 @@ namespace Harp.Generators.Tests
     [XmlInclude(typeof(WideStatus))]
     [XmlInclude(typeof(Threshold))]
     [XmlInclude(typeof(GenericData))]
+    [XmlInclude(typeof(NegativeOffset))]
+    [XmlInclude(typeof(PulseTrain))]
+    [XmlInclude(typeof(PortDIORequired))]
+    [XmlInclude(typeof(PortDIOEnable))]
     [XmlInclude(typeof(TimestampedDigitalInputs))]
     [XmlInclude(typeof(TimestampedAnalogData))]
     [XmlInclude(typeof(TimestampedComplexConfiguration))]
@@ -472,6 +492,10 @@ namespace Harp.Generators.Tests
     [XmlInclude(typeof(TimestampedWideStatus))]
     [XmlInclude(typeof(TimestampedThreshold))]
     [XmlInclude(typeof(TimestampedGenericData))]
+    [XmlInclude(typeof(TimestampedNegativeOffset))]
+    [XmlInclude(typeof(TimestampedPulseTrain))]
+    [XmlInclude(typeof(TimestampedPortDIORequired))]
+    [XmlInclude(typeof(TimestampedPortDIOEnable))]
     [Description("Filters and selects specific messages reported by the Tests device.")]
     public partial class Parse : ParseBuilder, INamedElement, ICustomTypeDescriptor
     {
@@ -520,6 +544,10 @@ namespace Harp.Generators.Tests
     /// <seealso cref="WideStatus"/>
     /// <seealso cref="Threshold"/>
     /// <seealso cref="GenericData"/>
+    /// <seealso cref="NegativeOffset"/>
+    /// <seealso cref="PulseTrain"/>
+    /// <seealso cref="PortDIORequired"/>
+    /// <seealso cref="PortDIOEnable"/>
     [XmlInclude(typeof(DigitalInputs))]
     [XmlInclude(typeof(AnalogData))]
     [XmlInclude(typeof(ComplexConfiguration))]
@@ -545,6 +573,10 @@ namespace Harp.Generators.Tests
     [XmlInclude(typeof(WideStatus))]
     [XmlInclude(typeof(Threshold))]
     [XmlInclude(typeof(GenericData))]
+    [XmlInclude(typeof(NegativeOffset))]
+    [XmlInclude(typeof(PulseTrain))]
+    [XmlInclude(typeof(PortDIORequired))]
+    [XmlInclude(typeof(PortDIOEnable))]
     [Description("Formats a sequence of values as specific Tests register messages.")]
     public partial class Format : FormatBuilder, INamedElement, ICustomTypeDescriptor
     {
@@ -3306,6 +3338,422 @@ namespace Harp.Generators.Tests
     }
 
     /// <summary>
+    /// Provides methods for manipulating NegativeOffset register messages. Specifies an offset with a
+    /// negative maximum and no default value.
+    /// </summary>
+    [Description("Specifies an offset with a negative maximum and no default value.")]
+    public partial class NegativeOffset
+    {
+        /// <summary>
+        /// Represents the address of the <see cref="NegativeOffset"/> register. This field is constant.
+        /// </summary>
+        public const int Address = 113;
+
+        /// <summary>
+        /// Represents the payload type of the <see cref="NegativeOffset"/> register. This field is constant.
+        /// </summary>
+        public const PayloadType RegisterType = PayloadType.S16;
+
+        /// <summary>
+        /// Represents the length of the <see cref="NegativeOffset"/> register. This field is constant.
+        /// </summary>
+        public const int RegisterLength = 1;
+
+        /// <summary>
+        /// Returns the payload of the specified <see cref="NegativeOffset"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the message payload.</returns>
+        public static short GetPayload(HarpMessage message)
+        {
+            return message.GetPayloadInt16();
+        }
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="NegativeOffset"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<short> GetTimestampedPayload(HarpMessage message)
+        {
+            return message.GetTimestampedPayloadInt16();
+        }
+
+        /// <summary>
+        /// Returns a Harp message for the <see cref="NegativeOffset"/> register.
+        /// </summary>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="NegativeOffset"/> register
+        /// with the specified message type and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(MessageType messageType, short value)
+        {
+            return HarpMessage.FromInt16(Address, messageType, value);
+        }
+
+        /// <summary>
+        /// Returns a timestamped Harp message for the <see cref="NegativeOffset"/>
+        /// register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="NegativeOffset"/> register
+        /// with the specified message type, timestamp, and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(double timestamp, MessageType messageType, short value)
+        {
+            return HarpMessage.FromInt16(Address, timestamp, messageType, value);
+        }
+    }
+
+    /// <summary>
+    /// Provides methods that return the timestamped payload of NegativeOffset register messages.
+    /// Specifies an offset with a negative maximum and no default value.
+    /// </summary>
+    /// <seealso cref="NegativeOffset"/>
+    [Description("Specifies an offset with a negative maximum and no default value.")]
+    public partial class TimestampedNegativeOffset : ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(NegativeOffset);
+
+        /// <summary>
+        /// Represents the address of the <see cref="NegativeOffset"/> register. This field is constant.
+        /// </summary>
+        public const int Address = NegativeOffset.Address;
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="NegativeOffset"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<short> GetPayload(HarpMessage message)
+        {
+            return NegativeOffset.GetTimestampedPayload(message);
+        }
+    }
+
+    /// <summary>
+    /// Provides methods for manipulating PulseTrain register messages. Starts a pulse train with a
+    /// minimum pulse width and no default value.
+    /// </summary>
+    [Description("Starts a pulse train with a minimum pulse width and no default value.")]
+    public partial class PulseTrain
+    {
+        /// <summary>
+        /// Represents the address of the <see cref="PulseTrain"/> register. This field is constant.
+        /// </summary>
+        public const int Address = 114;
+
+        /// <summary>
+        /// Represents the payload type of the <see cref="PulseTrain"/> register. This field is constant.
+        /// </summary>
+        public const PayloadType RegisterType = PayloadType.U32;
+
+        /// <summary>
+        /// Represents the length of the <see cref="PulseTrain"/> register. This field is constant.
+        /// </summary>
+        public const int RegisterLength = 2;
+
+        static PulseTrainPayload ParsePayload(uint[] payload)
+        {
+            PulseTrainPayload result;
+            result.PulseWidth = payload[0];
+            result.PulsePeriod = payload[1];
+            return result;
+        }
+
+        static uint[] FormatPayload(PulseTrainPayload value)
+        {
+            uint[] result;
+            result = new uint[2];
+            result[0] = value.PulseWidth;
+            result[1] = value.PulsePeriod;
+            return result;
+        }
+
+        /// <summary>
+        /// Returns the payload of the specified <see cref="PulseTrain"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the message payload.</returns>
+        public static PulseTrainPayload GetPayload(HarpMessage message)
+        {
+            return ParsePayload(message.GetPayloadArray<uint>());
+        }
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="PulseTrain"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<PulseTrainPayload> GetTimestampedPayload(HarpMessage message)
+        {
+            var (payload, timestamp) = message.GetTimestampedPayloadArray<uint>();
+            return Timestamped.Create(ParsePayload(payload), timestamp);
+        }
+
+        /// <summary>
+        /// Returns a Harp message for the <see cref="PulseTrain"/> register.
+        /// </summary>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="PulseTrain"/> register
+        /// with the specified message type and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(MessageType messageType, PulseTrainPayload value)
+        {
+            return HarpMessage.FromUInt32(Address, messageType, FormatPayload(value));
+        }
+
+        /// <summary>
+        /// Returns a timestamped Harp message for the <see cref="PulseTrain"/>
+        /// register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="PulseTrain"/> register
+        /// with the specified message type, timestamp, and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(double timestamp, MessageType messageType, PulseTrainPayload value)
+        {
+            return HarpMessage.FromUInt32(Address, timestamp, messageType, FormatPayload(value));
+        }
+    }
+
+    /// <summary>
+    /// Provides methods that return the timestamped payload of PulseTrain register messages. Starts a
+    /// pulse train with a minimum pulse width and no default value.
+    /// </summary>
+    /// <seealso cref="PulseTrain"/>
+    [Description("Starts a pulse train with a minimum pulse width and no default value.")]
+    public partial class TimestampedPulseTrain : ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(PulseTrain);
+
+        /// <summary>
+        /// Represents the address of the <see cref="PulseTrain"/> register. This field is constant.
+        /// </summary>
+        public const int Address = PulseTrain.Address;
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="PulseTrain"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<PulseTrainPayload> GetPayload(HarpMessage message)
+        {
+            return PulseTrain.GetTimestampedPayload(message);
+        }
+    }
+
+    /// <summary>
+    /// Provides methods for manipulating PortDIORequired register messages. Specifies a mask with a
+    /// minimum and no default value.
+    /// </summary>
+    [Description("Specifies a mask with a minimum and no default value.")]
+    public partial class PortDIORequired
+    {
+        /// <summary>
+        /// Represents the address of the <see cref="PortDIORequired"/> register. This field is constant.
+        /// </summary>
+        public const int Address = 115;
+
+        /// <summary>
+        /// Represents the payload type of the <see cref="PortDIORequired"/> register. This field is constant.
+        /// </summary>
+        public const PayloadType RegisterType = PayloadType.U16;
+
+        /// <summary>
+        /// Represents the length of the <see cref="PortDIORequired"/> register. This field is constant.
+        /// </summary>
+        public const int RegisterLength = 1;
+
+        /// <summary>
+        /// Returns the payload of the specified <see cref="PortDIORequired"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the message payload.</returns>
+        public static PortDigitalIOS GetPayload(HarpMessage message)
+        {
+            return (PortDigitalIOS)message.GetPayloadUInt16();
+        }
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="PortDIORequired"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<PortDigitalIOS> GetTimestampedPayload(HarpMessage message)
+        {
+            var (payload, timestamp) = message.GetTimestampedPayloadUInt16();
+            return Timestamped.Create((PortDigitalIOS)payload, timestamp);
+        }
+
+        /// <summary>
+        /// Returns a Harp message for the <see cref="PortDIORequired"/> register.
+        /// </summary>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="PortDIORequired"/> register
+        /// with the specified message type and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(MessageType messageType, PortDigitalIOS value)
+        {
+            return HarpMessage.FromUInt16(Address, messageType, (ushort)value);
+        }
+
+        /// <summary>
+        /// Returns a timestamped Harp message for the <see cref="PortDIORequired"/>
+        /// register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="PortDIORequired"/> register
+        /// with the specified message type, timestamp, and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(double timestamp, MessageType messageType, PortDigitalIOS value)
+        {
+            return HarpMessage.FromUInt16(Address, timestamp, messageType, (ushort)value);
+        }
+    }
+
+    /// <summary>
+    /// Provides methods that return the timestamped payload of PortDIORequired register messages.
+    /// Specifies a mask with a minimum and no default value.
+    /// </summary>
+    /// <seealso cref="PortDIORequired"/>
+    [Description("Specifies a mask with a minimum and no default value.")]
+    public partial class TimestampedPortDIORequired : ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(PortDIORequired);
+
+        /// <summary>
+        /// Represents the address of the <see cref="PortDIORequired"/> register. This field is constant.
+        /// </summary>
+        public const int Address = PortDIORequired.Address;
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="PortDIORequired"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<PortDigitalIOS> GetPayload(HarpMessage message)
+        {
+            return PortDIORequired.GetTimestampedPayload(message);
+        }
+    }
+
+    /// <summary>
+    /// Provides methods for manipulating PortDIOEnable register messages. Specifies a mask with both a
+    /// minimum and a default value.
+    /// </summary>
+    [Description("Specifies a mask with both a minimum and a default value.")]
+    public partial class PortDIOEnable
+    {
+        /// <summary>
+        /// Represents the address of the <see cref="PortDIOEnable"/> register. This field is constant.
+        /// </summary>
+        public const int Address = 116;
+
+        /// <summary>
+        /// Represents the payload type of the <see cref="PortDIOEnable"/> register. This field is constant.
+        /// </summary>
+        public const PayloadType RegisterType = PayloadType.U16;
+
+        /// <summary>
+        /// Represents the length of the <see cref="PortDIOEnable"/> register. This field is constant.
+        /// </summary>
+        public const int RegisterLength = 1;
+
+        /// <summary>
+        /// Returns the payload of the specified <see cref="PortDIOEnable"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the message payload.</returns>
+        public static PortDigitalIOS GetPayload(HarpMessage message)
+        {
+            return (PortDigitalIOS)message.GetPayloadUInt16();
+        }
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="PortDIOEnable"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<PortDigitalIOS> GetTimestampedPayload(HarpMessage message)
+        {
+            var (payload, timestamp) = message.GetTimestampedPayloadUInt16();
+            return Timestamped.Create((PortDigitalIOS)payload, timestamp);
+        }
+
+        /// <summary>
+        /// Returns a Harp message for the <see cref="PortDIOEnable"/> register.
+        /// </summary>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="PortDIOEnable"/> register
+        /// with the specified message type and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(MessageType messageType, PortDigitalIOS value)
+        {
+            return HarpMessage.FromUInt16(Address, messageType, (ushort)value);
+        }
+
+        /// <summary>
+        /// Returns a timestamped Harp message for the <see cref="PortDIOEnable"/>
+        /// register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">The type of the Harp message.</param>
+        /// <param name="value">The payload of the message.</param>
+        /// <returns>
+        /// A <see cref="HarpMessage"/> object for the <see cref="PortDIOEnable"/> register
+        /// with the specified message type, timestamp, and payload.
+        /// </returns>
+        public static HarpMessage FromPayload(double timestamp, MessageType messageType, PortDigitalIOS value)
+        {
+            return HarpMessage.FromUInt16(Address, timestamp, messageType, (ushort)value);
+        }
+    }
+
+    /// <summary>
+    /// Provides methods that return the timestamped payload of PortDIOEnable register messages.
+    /// Specifies a mask with both a minimum and a default value.
+    /// </summary>
+    /// <seealso cref="PortDIOEnable"/>
+    [Description("Specifies a mask with both a minimum and a default value.")]
+    public partial class TimestampedPortDIOEnable : ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(PortDIOEnable);
+
+        /// <summary>
+        /// Represents the address of the <see cref="PortDIOEnable"/> register. This field is constant.
+        /// </summary>
+        public const int Address = PortDIOEnable.Address;
+
+        /// <summary>
+        /// Returns the timestamped payload of the specified <see cref="PortDIOEnable"/> register message.
+        /// </summary>
+        /// <param name="message">A <see cref="HarpMessage"/> object representing the register message.</param>
+        /// <returns>A value representing the timestamped message payload.</returns>
+        public static Timestamped<PortDigitalIOS> GetPayload(HarpMessage message)
+        {
+            return PortDIOEnable.GetTimestampedPayload(message);
+        }
+    }
+
+    /// <summary>
     /// Represents an operator that creates standard messages for the
     /// Tests device.
     /// </summary>
@@ -3334,6 +3782,10 @@ namespace Harp.Generators.Tests
     /// <seealso cref="CreateWideStatusPayload"/>
     /// <seealso cref="CreateThresholdPayload"/>
     /// <seealso cref="CreateGenericDataPayload"/>
+    /// <seealso cref="CreateNegativeOffsetPayload"/>
+    /// <seealso cref="CreatePulseTrainPayload"/>
+    /// <seealso cref="CreatePortDIORequiredPayload"/>
+    /// <seealso cref="CreatePortDIOEnablePayload"/>
     [XmlInclude(typeof(CreateDigitalInputsPayload))]
     [XmlInclude(typeof(CreateAnalogDataPayload))]
     [XmlInclude(typeof(CreateComplexConfigurationPayload))]
@@ -3359,6 +3811,10 @@ namespace Harp.Generators.Tests
     [XmlInclude(typeof(CreateWideStatusPayload))]
     [XmlInclude(typeof(CreateThresholdPayload))]
     [XmlInclude(typeof(CreateGenericDataPayload))]
+    [XmlInclude(typeof(CreateNegativeOffsetPayload))]
+    [XmlInclude(typeof(CreatePulseTrainPayload))]
+    [XmlInclude(typeof(CreatePortDIORequiredPayload))]
+    [XmlInclude(typeof(CreatePortDIOEnablePayload))]
     [XmlInclude(typeof(CreateTimestampedDigitalInputsPayload))]
     [XmlInclude(typeof(CreateTimestampedAnalogDataPayload))]
     [XmlInclude(typeof(CreateTimestampedComplexConfigurationPayload))]
@@ -3384,6 +3840,10 @@ namespace Harp.Generators.Tests
     [XmlInclude(typeof(CreateTimestampedWideStatusPayload))]
     [XmlInclude(typeof(CreateTimestampedThresholdPayload))]
     [XmlInclude(typeof(CreateTimestampedGenericDataPayload))]
+    [XmlInclude(typeof(CreateTimestampedNegativeOffsetPayload))]
+    [XmlInclude(typeof(CreateTimestampedPulseTrainPayload))]
+    [XmlInclude(typeof(CreateTimestampedPortDIORequiredPayload))]
+    [XmlInclude(typeof(CreateTimestampedPortDIOEnablePayload))]
     [Description("Creates standard messages for the Tests device.")]
     public partial class CreateMessage : CreateMessageBuilder, INamedElement, ICustomTypeDescriptor
     {
@@ -4962,6 +5422,262 @@ namespace Harp.Generators.Tests
     }
 
     /// <summary>
+    /// Represents an operator that creates NegativeOffset register messages. Specifies an offset with a
+    /// negative maximum and no default value.
+    /// </summary>
+    [DisplayName("NegativeOffsetPayload")]
+    [Description("Specifies an offset with a negative maximum and no default value.")]
+    public partial class CreateNegativeOffsetPayload : IRegisterPayload
+    {
+        Type IRegisterPayload.RegisterType => typeof(NegativeOffset);
+
+        /// <summary>
+        /// Gets or sets the value for the NegativeOffset register. Specifies an offset with a negative
+        /// maximum and no default value.
+        /// </summary>
+        [Range(min: long.MinValue, max: -1)]
+        [Editor(DesignTypes.NumericUpDownEditor, DesignTypes.UITypeEditor)]
+        [Description("Specifies an offset with a negative maximum and no default value.")]
+        public short NegativeOffset { get; set; }
+
+        /// <summary>
+        /// Creates a message payload for the NegativeOffset register.
+        /// </summary>
+        /// <returns>The created message payload value.</returns>
+        public short GetPayload()
+        {
+            return NegativeOffset;
+        }
+
+        /// <summary>
+        /// Creates a message for the NegativeOffset register.
+        /// </summary>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new message for the NegativeOffset register.</returns>
+        public HarpMessage GetMessage(MessageType messageType)
+        {
+            return Harp.Generators.Tests.NegativeOffset.FromPayload(messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates timestamped NegativeOffset register messages. Specifies an
+    /// offset with a negative maximum and no default value.
+    /// </summary>
+    [DisplayName("TimestampedNegativeOffsetPayload")]
+    [Description("Specifies an offset with a negative maximum and no default value.")]
+    public partial class CreateTimestampedNegativeOffsetPayload : CreateNegativeOffsetPayload, ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(NegativeOffset);
+
+        /// <summary>
+        /// Creates a timestamped message for the NegativeOffset register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new timestamped message for the NegativeOffset register.</returns>
+        public HarpMessage GetMessage(double timestamp, MessageType messageType)
+        {
+            return Harp.Generators.Tests.NegativeOffset.FromPayload(timestamp, messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates PulseTrain register messages. Starts a pulse train with a
+    /// minimum pulse width and no default value.
+    /// </summary>
+    [DisplayName("PulseTrainPayload")]
+    [Description("Starts a pulse train with a minimum pulse width and no default value.")]
+    public partial class CreatePulseTrainPayload : IRegisterPayload
+    {
+        Type IRegisterPayload.RegisterType => typeof(PulseTrain);
+
+        /// <summary>
+        /// Gets or sets the value of the PulseWidth payload member. Specifies the pulse width, which has a
+        /// minimum but no default value.
+        /// </summary>
+        [Range(min: 10, max: long.MaxValue)]
+        [Editor(DesignTypes.NumericUpDownEditor, DesignTypes.UITypeEditor)]
+        [Description("Specifies the pulse width, which has a minimum but no default value.")]
+        public uint PulseWidth { get; set; }
+
+        /// <summary>
+        /// Gets or sets the value of the PulsePeriod payload member. Specifies the pulse period, which has
+        /// both a minimum and a default value.
+        /// </summary>
+        [Range(min: 1, max: long.MaxValue)]
+        [Editor(DesignTypes.NumericUpDownEditor, DesignTypes.UITypeEditor)]
+        [Description("Specifies the pulse period, which has both a minimum and a default value.")]
+        public uint PulsePeriod { get; set; } = 1000000;
+
+        /// <summary>
+        /// Creates a message payload for the PulseTrain register.
+        /// </summary>
+        /// <returns>The created message payload value.</returns>
+        public PulseTrainPayload GetPayload()
+        {
+            PulseTrainPayload value;
+            value.PulseWidth = PulseWidth;
+            value.PulsePeriod = PulsePeriod;
+            return value;
+        }
+
+        /// <summary>
+        /// Creates a message for the PulseTrain register.
+        /// </summary>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new message for the PulseTrain register.</returns>
+        public HarpMessage GetMessage(MessageType messageType)
+        {
+            return Harp.Generators.Tests.PulseTrain.FromPayload(messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates timestamped PulseTrain register messages. Starts a pulse
+    /// train with a minimum pulse width and no default value.
+    /// </summary>
+    [DisplayName("TimestampedPulseTrainPayload")]
+    [Description("Starts a pulse train with a minimum pulse width and no default value.")]
+    public partial class CreateTimestampedPulseTrainPayload : CreatePulseTrainPayload, ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(PulseTrain);
+
+        /// <summary>
+        /// Creates a timestamped message for the PulseTrain register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new timestamped message for the PulseTrain register.</returns>
+        public HarpMessage GetMessage(double timestamp, MessageType messageType)
+        {
+            return Harp.Generators.Tests.PulseTrain.FromPayload(timestamp, messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates PortDIORequired register messages. Specifies a mask with a
+    /// minimum and no default value.
+    /// </summary>
+    [DisplayName("PortDIORequiredPayload")]
+    [Description("Specifies a mask with a minimum and no default value.")]
+    public partial class CreatePortDIORequiredPayload : IRegisterPayload
+    {
+        Type IRegisterPayload.RegisterType => typeof(PortDIORequired);
+
+        /// <summary>
+        /// Gets or sets the value for the PortDIORequired register. Specifies a mask with a minimum and no
+        /// default value.
+        /// </summary>
+        [Range(min: 1, max: long.MaxValue)]
+        [Editor(DesignTypes.NumericUpDownEditor, DesignTypes.UITypeEditor)]
+        [Description("Specifies a mask with a minimum and no default value.")]
+        public PortDigitalIOS PortDIORequired { get; set; }
+
+        /// <summary>
+        /// Creates a message payload for the PortDIORequired register.
+        /// </summary>
+        /// <returns>The created message payload value.</returns>
+        public PortDigitalIOS GetPayload()
+        {
+            return PortDIORequired;
+        }
+
+        /// <summary>
+        /// Creates a message for the PortDIORequired register.
+        /// </summary>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new message for the PortDIORequired register.</returns>
+        public HarpMessage GetMessage(MessageType messageType)
+        {
+            return Harp.Generators.Tests.PortDIORequired.FromPayload(messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates timestamped PortDIORequired register messages. Specifies a
+    /// mask with a minimum and no default value.
+    /// </summary>
+    [DisplayName("TimestampedPortDIORequiredPayload")]
+    [Description("Specifies a mask with a minimum and no default value.")]
+    public partial class CreateTimestampedPortDIORequiredPayload : CreatePortDIORequiredPayload, ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(PortDIORequired);
+
+        /// <summary>
+        /// Creates a timestamped message for the PortDIORequired register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new timestamped message for the PortDIORequired register.</returns>
+        public HarpMessage GetMessage(double timestamp, MessageType messageType)
+        {
+            return Harp.Generators.Tests.PortDIORequired.FromPayload(timestamp, messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates PortDIOEnable register messages. Specifies a mask with both
+    /// a minimum and a default value.
+    /// </summary>
+    [DisplayName("PortDIOEnablePayload")]
+    [Description("Specifies a mask with both a minimum and a default value.")]
+    public partial class CreatePortDIOEnablePayload : IRegisterPayload
+    {
+        Type IRegisterPayload.RegisterType => typeof(PortDIOEnable);
+
+        /// <summary>
+        /// Gets or sets the value for the PortDIOEnable register. Specifies a mask with both a minimum and
+        /// a default value.
+        /// </summary>
+        [Range(min: 1, max: long.MaxValue)]
+        [Editor(DesignTypes.NumericUpDownEditor, DesignTypes.UITypeEditor)]
+        [Description("Specifies a mask with both a minimum and a default value.")]
+        public PortDigitalIOS PortDIOEnable { get; set; } = (PortDigitalIOS)255;
+
+        /// <summary>
+        /// Creates a message payload for the PortDIOEnable register.
+        /// </summary>
+        /// <returns>The created message payload value.</returns>
+        public PortDigitalIOS GetPayload()
+        {
+            return PortDIOEnable;
+        }
+
+        /// <summary>
+        /// Creates a message for the PortDIOEnable register.
+        /// </summary>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new message for the PortDIOEnable register.</returns>
+        public HarpMessage GetMessage(MessageType messageType)
+        {
+            return Harp.Generators.Tests.PortDIOEnable.FromPayload(messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
+    /// Represents an operator that creates timestamped PortDIOEnable register messages. Specifies a
+    /// mask with both a minimum and a default value.
+    /// </summary>
+    [DisplayName("TimestampedPortDIOEnablePayload")]
+    [Description("Specifies a mask with both a minimum and a default value.")]
+    public partial class CreateTimestampedPortDIOEnablePayload : CreatePortDIOEnablePayload, ITimestampedRegister
+    {
+        Type ITimestampedRegister.RegisterType => typeof(PortDIOEnable);
+
+        /// <summary>
+        /// Creates a timestamped message for the PortDIOEnable register.
+        /// </summary>
+        /// <param name="timestamp">The timestamp of the message, in seconds.</param>
+        /// <param name="messageType">Specifies the type of the created message.</param>
+        /// <returns>A new timestamped message for the PortDIOEnable register.</returns>
+        public HarpMessage GetMessage(double timestamp, MessageType messageType)
+        {
+            return Harp.Generators.Tests.PortDIOEnable.FromPayload(timestamp, messageType, GetPayload());
+        }
+    }
+
+    /// <summary>
     /// Represents the AnalogData payload.
     /// </summary>
     public struct AnalogDataPayload
@@ -5456,6 +6172,51 @@ namespace Harp.Generators.Tests
             return "Payload { " +
                 "First = " + First + ", " +
                 "Second = " + Second + " " +
+            "}";
+        }
+    }
+
+    /// <summary>
+    /// Represents the PulseTrain payload.
+    /// </summary>
+    public struct PulseTrainPayload
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PulseTrainPayload"/> structure.
+        /// </summary>
+        /// <param name="pulseWidth">Specifies the pulse width, which has a minimum but no default value.</param>
+        /// <param name="pulsePeriod">Specifies the pulse period, which has both a minimum and a default value.</param>
+        public PulseTrainPayload(
+            uint pulseWidth,
+            uint pulsePeriod)
+        {
+            PulseWidth = pulseWidth;
+            PulsePeriod = pulsePeriod;
+        }
+
+        /// <summary>
+        /// Specifies the pulse width, which has a minimum but no default value.
+        /// </summary>
+        [Description("Specifies the pulse width, which has a minimum but no default value.")]
+        public uint PulseWidth;
+
+        /// <summary>
+        /// Specifies the pulse period, which has both a minimum and a default value.
+        /// </summary>
+        [Description("Specifies the pulse period, which has both a minimum and a default value.")]
+        public uint PulsePeriod;
+
+        /// <summary>
+        /// Returns a <see cref="string"/> that represents the PulseTrain payload.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="string"/> that represents the PulseTrain payload.
+        /// </returns>
+        public override string ToString()
+        {
+            return "PulseTrainPayload { " +
+                "PulseWidth = " + PulseWidth + ", " +
+                "PulsePeriod = " + PulsePeriod + " " +
             "}";
         }
     }

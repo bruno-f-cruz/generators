@@ -49,6 +49,10 @@ void app_read_REG_RESERVED1(void);
 void app_read_REG_RGB2(void);
 void app_read_REG_RESERVED2(void);
 void app_read_REG_GENERIC_DATA(void);
+void app_read_REG_NEGATIVE_OFFSET(void);
+void app_read_REG_PULSE_TRAIN(void);
+void app_read_REG_PORT_DIO_REQUIRED(void);
+void app_read_REG_PORT_DIO_ENABLE(void);
 
 bool app_write_REG_DIGITAL_INPUTS(void *a);
 bool app_write_REG_ANALOG_DATA(void *a);
@@ -79,6 +83,10 @@ bool app_write_REG_RESERVED1(void *a);
 bool app_write_REG_RGB2(void *a);
 bool app_write_REG_RESERVED2(void *a);
 bool app_write_REG_GENERIC_DATA(void *a);
+bool app_write_REG_NEGATIVE_OFFSET(void *a);
+bool app_write_REG_PULSE_TRAIN(void *a);
+bool app_write_REG_PORT_DIO_REQUIRED(void *a);
+bool app_write_REG_PORT_DIO_ENABLE(void *a);
 
 
 #endif /* _APP_FUNCTIONS_H_ */
